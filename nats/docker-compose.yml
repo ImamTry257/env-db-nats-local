@@ -1,0 +1,21 @@
+services:
+  nats:
+    image: nats:latest
+    container_name: nats
+    restart: unless-stopped
+
+    command: [
+      "--config",
+      "/etc/nats/nats.conf"
+    ]
+
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+    volumes:
+      - ./nats.conf:/etc/nats/nats.conf:ro
+      - nats_data:/data
+
+volumes:
+  nats_data:

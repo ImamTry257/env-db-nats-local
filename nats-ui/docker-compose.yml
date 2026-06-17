@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  nats-ui:
+    image: ghcr.io/nats-nui/nui:latest
+    container_name: nats-ui
+    environment:
+      NATS_USER: ${NATS_USER}
+      NATS_PASS: ${NATS_PASS}
+      NATS_HOST: ${NATS_HOST}
+      NATS_PORT: ${NATS_PORT}
+
+      # Rangkai jadi NATS_URL
+      NATS_URL: nats://${NATS_USER}:${NATS_PASS}@${NATS_HOST}:${NATS_PORT}
+    ports:
+      - "13000:31311"
+
